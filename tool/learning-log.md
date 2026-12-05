@@ -73,6 +73,27 @@ onKeyDown("right", () => {
   * Then I added `if(get("ghostMsg").length === 0)` where `.length` counts how many items with the `"ghostMsg"` tag (0: no items, 2: the text box) and `=== 0` checks if the count is 0 so the text box doesn't spawn multiple times (`.onUpdate` is a loop that runs automatically 60 times per second)
   * Finally i added `else {destroyAll("ghostMsg"); }` so when the player isn't colliding with the ghost the text disappears
 
+## Learning Log 5
+### 12/4/26:
+* I tinkered with Kaboom by adding spikes and making it interactive 
+  * I did this by adding a spike sprite and defining varible `^` as the spike
+  * To make the player lose when colliding with the spike i added: 
+
+```js 
+scene("lose", () => {
+ add ([
+    text("You lose.. Loser.."),
+    pos(center()),
+    anchor("center"),
+ ]);
+```
+
+* This creates a losing scene so if the player collided with a spike that message will pop up.
+* To make this scene actully show up when the player collided with the spike i used `player.onCollide` and `go("lose");` which goes to "lose" which is the name of the scene. 
+
+* I also tinkered with Kaboom by adding a coin counter that counts how many coins the player has. 
+  * I did this by creating variable `coinNum` and adding `value` which keeps track of the number of coins collected.
+  * Then i used `player.onCollide` so when the player collides with a coin `coinNum.value` will increase the value from 0 to 1 and `coinNum.text` displays the number of coins the player has everytime they collect one.
 
 
 <!-- 

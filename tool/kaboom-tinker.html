@@ -19,6 +19,15 @@
     loadSprite("door", "https://kaboomjs.com/sprites/door.png")
     loadSprite("ghosty", "https://kaboomjs.com/sprites/ghosty.png")
     loadSprite("grass", "https://kaboomjs.com/sprites/grass.png")
+    loadSprite("spike", "https://kaboomjs.com/sprites/spike.png")
+
+scene("lose", () => {
+ add ([
+    text("You lose.. Loser.."),
+    pos(center()),
+    anchor("center"),
+ ]);
+});
 
     // code:
         // levels
@@ -30,11 +39,11 @@
         '        ',
         '        ',
         '        ',
-        '    a  @ @ @ $ -',
+        '    a @ @ ^ @ $ -',
         '        ',
-        'xxxxxxxxxxxxxxxxx',
+        'xxxxxxxxxxxxxxxxxxxxxxxxxxx',
     ], {
-         tileWidth: 80,
+         tileWidth: 61,
          tileHeight: 40,
          tiles: {
         'x' : () => [
@@ -47,27 +56,38 @@
         '@': () => [
             sprite("coin"),
             area(),
+            pos(0,40), 
             "coin",
         ],
 
         "$": () => [
 				sprite("key"),
 				area(),
+                pos(0,40), 
 				"key",
          ],
 
          "-": () => [
             sprite("door"),
             area(),
+            pos(0,20), 
             "door",
          ],
 
          "a": () => [
             sprite("ghosty"),
-            area(), 
+            area(),
+            pos(0,20), 
             "ghosty",
 
          ],
+
+         "^": () => [
+            sprite("spike"),
+            area(),
+            pos(0,50),
+            "spike"
+         ]
     }
 })
 
@@ -80,7 +100,7 @@ const player = add([
     body(),
 ])
 
-setGravity(1600);
+setGravity(2000);
 
 onKeyPress("space", () => {
     player.jump()
@@ -111,7 +131,7 @@ player.onCollide("door", (door) => {
     if (hasKey === true) {
      const woohoo = add([
         text("Door Unlocked!!"),
-        pos(990, 150),
+        pos(980, 150),
      ])
     }
 });
@@ -140,7 +160,20 @@ if(touchingGhost){
     }
 });
 
+player.onCollide("spike", () => {
+    go("lose");
+});
 
+const coinNum = add ([
+    text("Coins: 0"),
+    pos(24, 24),
+    { value: 0 },
+])
+
+player.onCollide("coin", () => {
+    coinNum.value += 1
+    coinNum.text = "Score:" + coinNum.value
+})
    
 </script>
 </body>
