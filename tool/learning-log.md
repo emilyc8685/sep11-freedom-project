@@ -96,6 +96,21 @@ scene("lose", () => {
   * Then i used `player.onCollide` so when the player collides with a coin `coinNum.value` will increase the value from 0 to 1 and `coinNum.text` displays the number of coins the player has everytime they collect one.
 
 
+## Learning Log 6
+### 12/7/26:
+* I tinkered with Kaboom by adding another level. I wanted the player to get a key that unlocked a door that takes the player to the second level.
+
+  * First I created a variable called `LEVELS` to create an array that stores multiple levels.
+  * Then had to wrap all of my code around `scene("game", ({levelId} = {levelId: 0}) => { // code });` so the computer can remove all the blocks from level 1 and then build level 2.
+    * `{levelId}` is a parameter for `scene` that stores a number for level 1 or level 2.
+    * `{levelId: 0}` will create the first level  
+  * Then i added `go("game", {levelId: 0});` which will load the first level
+  * To allow the player to get a key and go through the door to go to level 2 I used `player.onCollide` so when the player collides with the door an action will happen.
+    * Then inside of `player.onCollide` i added `if (hasKey === true) {` to make sure the play has the key and if its true then this line of code runs `if(levelId + 1 < LEVELS.length)` which checks if another level exists in my `LEVEL` array.
+      * Inside the `if statment` i added ` go("game", { levelId: levelId + 1});` so if the `if statment` is true it will go to the next level.
+
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc

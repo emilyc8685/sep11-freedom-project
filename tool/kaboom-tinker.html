@@ -31,8 +31,9 @@ scene("lose", () => {
 
     // code:
         // levels
-
-    addLevel ([
+const LEVELS = [
+//level 0
+    [
         '        ',
         '        ',
         '        ',
@@ -42,17 +43,35 @@ scene("lose", () => {
         '    a @ @ ^ @ $ -',
         '        ',
         'xxxxxxxxxxxxxxxxxxxxxxxxxxx',
-    ], {
-         tileWidth: 61,
+    ],
+// level 1
+    [
+        '        ', 
+        '        ',
+        '        ',
+        '        ',
+        '        ',
+        '      @$ ',
+        '        ',
+        '     xxx   ',
+        '         ',
+        '     a @ @ ^ @ ^ -',
+        '        ',
+        'xxxxxxxxxxxxxxxxxxxxxxxxxxx',
+    ],
+]
+
+scene("game", ({levelId} = {levelId: 0}) => {
+    const level = addLevel(LEVELS[levelId], {
+        tileWidth: 61,
          tileHeight: 40,
          tiles: {
         'x' : () => [
         sprite("grass"),
 		area(),
 		body({ isStatic: true }),
-		
         ],
-
+        // tile def
         '@': () => [
             sprite("coin"),
             area(),
@@ -87,34 +106,36 @@ scene("lose", () => {
             area(),
             pos(0,50),
             "spike"
-         ]
-    }
-})
-
-    // game code
-
-const player = add([
+         ],
+                },
+    });
+    //player movement
+    const player = add([
     sprite("bean"),
     pos(80, 40),
     area(),
     body(),
-])
+    ])
 
-setGravity(2000);
+    setGravity(2000);
 
-onKeyPress("space", () => {
-    player.jump()
-});
+    onKeyPress("space", () => {
+        player.jump()
+    });
 
-const SPEED = 200;
+    const SPEED = 200;
 
-onKeyDown("left", () => {
-    player.move(-SPEED, 0);
-});
+    onKeyDown("left", () => {
+        player.move(-SPEED, 0);
+    });
 
-onKeyDown("right", () => {
-    player.move(SPEED, 0);
-});
+    onKeyDown("right", () => {
+        player.move(SPEED, 0);
+    });
+
+
+// game code
+    // level 0
 
 player.onCollide("coin", (coin) => {
 		destroy(coin)
@@ -127,14 +148,7 @@ player.onCollide("key", (key) => {
     hasKey = true
 });
 
-player.onCollide("door", (door) => {
-    if (hasKey === true) {
-     const woohoo = add([
-        text("Door Unlocked!!"),
-        pos(980, 150),
-     ])
-    }
-});
+
 
 player.onUpdate(() => {
     const touchingGhost = get("ghosty", { recursive: true}).some((g) => player.isColliding(g))
@@ -174,6 +188,19 @@ player.onCollide("coin", () => {
     coinNum.value += 1
     coinNum.text = "Score:" + coinNum.value
 })
+
+    // level 1
+player.onCollide("door", (door) => {
+    if (hasKey === true) {
+     if(levelId + 1 < LEVELS.length) {
+        go("game", { levelId: levelId + 1});
+    }
+  }
+})
+
+
+}); //end of scene
+go("game", {levelId: 0});
    
 </script>
 </body>
